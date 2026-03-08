@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Hasil Rekomendasi</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1 class="title">Hasil Rekomendasi</h1>
+    <p class="subtitle">Untuk film: <span class="badge">{{ query }}</span></p>
+  </div>
+
+  <div class="card">
+    {% if results|length == 0 %}
+      <p class="note">Film tidak ditemukan di dataset.</p>
+    {% else %}
+    <div class="note" style="margin-bottom:12px;">
+      <strong>Precision@5:</strong> {{ "%.2f"|format(p_at_5) }}
+      <span style="opacity:.9;">
+        (relevan jika memiliki minimal 1 genre yang sama dengan film input)
+      </span>
+    </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Judul</th>
+              <th>Genre</th>
+              <th>Tahun</th>
+              <th>Similarity</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in results %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td><strong>{{ r.title }}</strong></td>
+              <td><span class="badge">{{ r.genre }}</span></td>
+              <td>{{ r.year|int }}</td>
+              <td class="score">{{ "%.4f"|format(r.score) }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="note" style="margin-top:12px;">
+        Interpretasi: nilai similarity mendekati 1 menunjukkan sinopsis yang semakin mirip dengan film input.
+      </div>
+    {% endif %}
+
+    <div class="actions">
+      <a class="link" href="/">← Kembali</a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
